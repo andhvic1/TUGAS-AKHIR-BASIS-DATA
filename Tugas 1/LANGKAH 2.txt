@@ -1,0 +1,9 @@
+-- Login sebagai mahasiswa
+mysql -u staff_admin -p
+-- Password: Staff@123
+
+USE praktikum_security;
+DELETE FROM mahasiswa WHERE id = 1;  -- ❌ Gagal (No DELETE privilege)
+SELECT * FROM mahasiswa;  -- ✅ Berhasil
+INSERT INTO mahasiswa VALUES (4, '2021004', 'Hermione Granger', 'hermione@email.com', 'Informartika', '3.80'); -- ✅ Berhasil
+UPDATE mahasiswa SET ipk = 4.00 WHERE id = 2;  -- ✅ Berhasil

